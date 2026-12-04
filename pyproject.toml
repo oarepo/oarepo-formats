@@ -9,9 +9,10 @@ description = "Format conversions for imports and exports of OARepo repositories
 readme = "README.md"
 license = "MIT"
 dependencies = [
-    "oarepo-runtime>=8.0.0,<9.0.0",   # needs Export.display_if and Model.get_import
+    "oarepo>=15.0.0b10.dev0,<16",
+    "oarepo-runtime>=9.0.0a1,<10.0.0",   # needs Export.display_if and Model.get_import
     "saxonche>=13.1,<14",          # XSLT 3.0, imported only inside the sandbox worker process
-    "oarepo-model>=7.0.0,<8.0.0",      # RO-Crate: AddROCrateExport / AddROCrateZipExport customizations
+    "oarepo-model>=8.0.0a1,<9.0.0",      # RO-Crate: AddROCrateExport / AddROCrateZipExport customizations
     "zipstream-ng>=1.7.0",         # RO-Crate: streamed ZIP export (already used by invenio-records-resources)
 ]
 requires-python = ">=3.14,<3.15"
@@ -24,18 +25,12 @@ dev = [
     "pytest>=7.1.2",
 ]
 tests = [
-    "pytest>=7.1.2",
-    "oarepo[tests]>=14.2.1b11.dev1,<15",  # RO-Crate integration tests (pytest-invenio)
-    "pytest-oarepo>=6.0.0,<7.0.0",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",  # RO-Crate integration tests (pytest-invenio)
+    "pytest-oarepo>=8.0.0a1,<9.0.0",
     "rocrate>=0.16.0",                    # an independent RO-Crate reader to check the produced archives
     "bagit>=1.9",                         # an independent BagIt validator to check the produced bags
     "jsonschema",                         # validates the AIP's schema.json against its record.json
     "responses",                          # the "remote" file host of the RO-Crate import tests
-    "invenio-checks",                     # the AIP export serializes the curation checks when enabled
-    "invenio-requests",                   # ... and the requests with their timelines
-]
-oarepo14 = [
-    "oarepo[rdm]>=14,<15",
 ]
 
 [project.entry-points."invenio_base.api_apps"]

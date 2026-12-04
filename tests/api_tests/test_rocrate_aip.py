@@ -93,7 +93,7 @@ def test_the_aip_of_a_record(client, grant, db, service, record_url, record_with
     from invenio_audit_logs.records.models import AuditLog
 
     record = service.read(system_identity, record_with_file.id)._record
-    config = CheckConfig(check_id="metadata", params={}, severity=Severity.FAIL, enabled=True)
+    config = CheckConfig(check_id="metadata", params={}, severity=Severity.FAIL, enabled=True, target_type="record")
     db.session.add(config)
     db.session.flush()
     db.session.add(
