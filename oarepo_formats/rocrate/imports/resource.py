@@ -488,7 +488,7 @@ def _file_entries(
     for entry in entries:
         entry.update((details or {}).get(entry["key"], {}))
     try:
-        files_service.initial_file_schema.schema(many=True).load(entries)
+        files_service.initial_file_schema.load(entries, schema_args={"many": True})
     except ValidationError as e:
         raise ValidationError({"files": e.messages}) from e
     return entries, downloads
