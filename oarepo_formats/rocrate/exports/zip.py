@@ -92,7 +92,7 @@ DEFAULT_INCLUDED_EXPORTS: Mapping[str, str] = {
     "readme": "README.generated.md",
     "datacite-xml": "metadata/datacite.xml",
     "dublincore": "metadata/dublin-core.xml",
-    "jsonld": "metadata/schemaorg.jsonld",
+    "json-ld": "metadata/schemaorg.jsonld",
 }
 """Export code -> archive path of the exports added to the archive, if the model has them.
 
