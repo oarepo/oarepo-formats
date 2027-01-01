@@ -95,6 +95,7 @@ class ROCrateSerializer(MarshmallowSerializer):
         )
         return add_checksum_terms(flatten(self.object_schema.dump({"datacite": datacite, "record": obj})))
 
-    def dump_list(self, obj_list: dict) -> list[dict]:
-        """Dump a serialized search result (`{"hits": {"hits": [...]}}`) as a list of crates, one per hit."""
-        return [self.dump_obj(hit) for hit in obj_list["hits"]["hits"]]
+    def dump_list(self, obj_list: dict | list[dict]) -> list[dict]:
+        """Dump a search result (`{"hits": {"hits": [...]}}`) or a list of records as a list of crates."""
+        records = obj_list if isinstance(obj_list, list) else obj_list["hits"]["hits"]
+        return [self.dump_obj(record) for record in records]

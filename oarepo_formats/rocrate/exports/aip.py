@@ -305,7 +305,7 @@ class RecordAIPExportAuditLog(RecordBaseAuditLog):
     """Audit log entry of an AIP export of a record, registered under `invenio_audit_logs.actions`."""
 
     id = "record.aip_export"
-    message_template = _("An Archival Information Package of the record was exported.")  # ty: ignore[invalid-assignment]
+    message_template = _("An Archival Information Package of the record was exported.")
 
 
 class ROCrateAIPSerializer(ROCrateBagItSerializer):

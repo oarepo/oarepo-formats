@@ -93,7 +93,7 @@ class XSLTSerializer(BaseSerializer):
 
     def serialize_object(self, obj: Any) -> str:
         """Serialize the record into an XML string."""
-        return etree.tostring(self.serialize_object_xml(obj), encoding=str, xml_declaration=False)
+        return etree.tostring(self.serialize_object_xml(obj), encoding=str)
 
     def serialize_object_list(self, obj_list: Any) -> Any:
         """Not supported.
